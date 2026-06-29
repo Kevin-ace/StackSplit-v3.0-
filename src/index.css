@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-paper: #FAF7F0;
+  --color-ink: #1C1B17;
+  --color-ink-soft: #6B6757;
+  --color-green: #1B4D3E;
+  --color-green-soft: #E7EFE9;
+  --color-gold: #B8862E;
+  --color-line: #DBD5C4;
+  --color-danger: #9C3B2E;
+  --color-danger-soft: #F6E9E6;
+
+  --animate-spin-slow: spin 6s linear infinite;
+  --animate-slide-up: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --paper: #FAF7F0;
+  --ink: #1C1B17;
+  --ink-soft: #6B6757;
+  --green: #1B4D3E;
+  --green-soft: #E7EFE9;
+  --gold: #B8862E;
+  --line: #DBD5C4;
+  --danger: #9C3B2E;
+  --danger-soft: #F6E9E6;
+}
+
+/* Slide up animation for update prompt */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Safe area padding for notched devices (iPhone, etc.) */
+.safe-area-padding {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* PWA standalone mode adjustments */
+@media (display-mode: standalone) {
+  body {
+    /* Prevent overscroll bounce in standalone mode */
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Add extra top padding for status bar */
+  .safe-area-padding {
+    padding-top: max(1.5rem, env(safe-area-inset-top));
+  }
+
+  /* Allow text selection only on input elements */
+  input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Hide arrow keys for number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Improve slider touch targets on mobile */
+input[type="range"] {
+  touch-action: pan-x;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+}
+
+/* Small screen optimizations */
+@media (max-width: 374px) {
+  .text-3xl {
+    font-size: 1.5rem;
+  }
+  .text-4xl {
+    font-size: 1.75rem;
+  }
+  .p-6 {
+    padding: 1rem;
+  }
+  .rounded-3xl {
+    border-radius: 1rem;
+  }
+}
+
+/* Custom print styles to export a clean PDF budget sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12px;
+  }
+
+  /* Target main background wrapper to be seamless */
+  .min-h-screen {
+    background: #ffffff !important;
+    padding: 1cm !important;
+  }
+
+  /* Make sure background graphics are allowed */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove Neobrutalist block shadows and round borders for a cleaner document feel */
+  .shadow-\[4px_4px_0px_0px_rgba\(15\,23\,42\,1\)\] {
+    box-shadow: none !important;
+    border-color: #0f172a !important;
+  }
+
+  /* Hide interactive control elements entirely on paper */
+  .print\:hidden,
+  button,
+  input[type="range"] {
+    display: none !important;
+  }
+
+  /* Convert all input fields to clean static text appearances */
+  input[type="text"],
+  input[type="number"] {
+    border: none !important;
+    background: transparent !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+    font-weight: bold !important;
+    padding: 0 !important;
+  }
+
+  /* Re-align grid lists for cleaner page flow */
+  .grid-cols-1, .lg\:grid-cols-12 {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 12 / span 12 !important;
+  }
+
+  .lg\:col-span-4 {
+    grid-column: span 12 / span 12 !important;
+  }
+
+  .lg\:col-span-5 {
+    grid-column: span 6 / span 6 !important;
+  }
+
+  .lg\:col-span-7 {
+    grid-column: span 6 / span 6 !important;
+  }
+
+  .lg\:col-span-3 {
+    grid-column: span 12 / span 12 !important;
+    margin-top: 1rem !important;
+  }
+
+  /* Adjust spacing & height limits on printed page */
+  .max-h-\[360px\] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Page break rules to prevent ugly cuts */
+  .bg-white {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Hide PWA update prompt and install button */
+  #update-prompt-button,
+  #install-app-button,
+  #currency-selector {
+    display: none !important;
+  }
+}
